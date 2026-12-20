@@ -727,56 +727,6 @@ class HomeAssistant:
 
     @overload
     @callback
-    def async_add_hass_job[_R](
-        self,
-        hassjob: HassJob[..., Coroutine[Any, Any, _R]],
-        *args: Any,
-        eager_start: bool = False,
-        background: bool = False,
-    ) -> asyncio.Future[_R] | None: ...
-
-    @overload
-    @callback
-    def async_add_hass_job[_R](
-        self,
-        hassjob: HassJob[..., Coroutine[Any, Any, _R] | _R],
-        *args: Any,
-        eager_start: bool = False,
-        background: bool = False,
-    ) -> asyncio.Future[_R] | None: ...
-
-    @callback
-    def async_add_hass_job[_R](
-        self,
-        hassjob: HassJob[..., Coroutine[Any, Any, _R] | _R],
-        *args: Any,
-        eager_start: bool = False,
-        background: bool = False,
-    ) -> asyncio.Future[_R] | None:
-        """Add a HassJob from within the event loop.
-
-        If eager_start is True, coroutine functions will be scheduled eagerly.
-        If background is True, the task will created as a background task.
-
-        This method must be run in the event loop.
-        hassjob: HassJob to call.
-        args: parameters for method to call.
-        """
-        # late import to avoid circular imports
-        from .helpers import frame  # noqa: PLC0415
-
-        frame.report_usage(
-            "calls `async_add_hass_job`, which should be reviewed against "
-            "https://contributors.home-assistant.io/blog/2024/04/07/deprecate_add_hass_job/"
-            " for replacement options",
-            core_behavior=frame.ReportBehavior.LOG,
-            breaks_in_ha_version="2025.5",
-        )
-
-        return self._async_add_hass_job(hassjob, *args, background=background)
-
-    @overload
-    @callback
     def _async_add_hass_job[_R](
         self,
         hassjob: HassJob[..., Coroutine[Any, Any, _R]],
